@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Taxi Premium Toulouse | Chauffeur Privé</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --gold:#c9a24a;
+    --gold-light:#e1c16e;
+    --dark:#0d0d0d;
+    --light:#f8f8f8;
+    --white:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    color:#333;
+    line-height:1.7;
+    overflow-x:hidden;
+}
+
+h1,h2,h3{
+    font-family:'Playfair Display',serif;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* NAVBAR */
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    background:rgba(0,0,0,.5);
+    backdrop-filter:blur(10px);
+}
+
+.logo{
+    color:white;
+    font-weight:700;
+    font-size:1.2rem;
+}
+
+.navbar nav a{
+    color:white;
+    margin-left:25px;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.navbar nav a:hover{
+    color:var(--gold);
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+    url("hero.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero-content{
+    max-width:850px;
+    padding:20px;
+}
+
+.badge{
+    display:inline-block;
+    padding:10px 25px;
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:50px;
+    margin-bottom:25px;
+    backdrop-filter:blur(15px);
+}
+
+.hero h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:1.2rem;
+    margin-bottom:15px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 35px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+    margin:10px;
+}
+
+.btn-primary{
+    background:var(--gold);
+    color:black;
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+}
+
+.btn-outline{
+    border:2px solid white;
+    color:white;
+}
+
+.btn-outline:hover{
+    background:white;
+    color:black;
+}
+
+/* STATS */
+
+.stats{
+    background:#111;
+    color:white;
+    padding:60px 20px;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:30px;
+    text-align:center;
+}
+
+.stat h3{
+    color:var(--gold);
+    font-size:2.5rem;
+}
+
+/* SECTIONS */
+
+section{
+    padding:90px 0;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.8rem;
+    margin-bottom:60px;
+}
+
+/* SERVICES */
+
+.service-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.service-box{
+    padding:35px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+    text-align:center;
+    transition:.3s;
+}
+
+.service-box:hover{
+    transform:translateY(-8px);
+}
+
+.service-box h3{
+    margin-bottom:15px;
+}
+
+/* EXCURSIONS */
+
+.excursions{
+    background:var(--light);
+}
+
+.excursion-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:25px;
+}
+
+.card-content h3{
+    margin-bottom:15px;
+}
+
+.card-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 20px;
+    background:var(--gold);
+    color:black;
+    text-decoration:none;
+    border-radius:30px;
+}
+
+/* VEHICULE */
+
+.vehicle-content{
+    display:flex;
+    gap:50px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.vehicle-image,
+.vehicle-text{
+    flex:1;
+}
+
+.vehicle-image img{
+    width:100%;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+    transition:.4s;
+}
+
+.vehicle-image img:hover{
+    transform:scale(1.03);
+}
+
+.vehicle-text ul{
+    margin-top:20px;
+    padding-left:20px;
+}
+
+/* TESTIMONIALS */
+
+.testimonials{
+    background:var(--light);
+}
+
+.testimonial-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.testimonial{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+}
+
+/* CTA */
+
+.cta{
+    background:linear-gradient(135deg,#000,#1a1a1a);
+    color:white;
+    text-align:center;
+}
+
+.cta h2{
+    font-size:2.8rem;
+    margin-bottom:20px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#050505;
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+}
+
+footer p{
+    margin:10px 0;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:70px;
+    height:70px;
+    background:#25D366;
+    color:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    text-decoration:none;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+    z-index:9999;
+}
+
+/* ANIMATION */
+
+.reveal{
+    opacity:0;
+    transform:translateY(50px);
+    transition:all 1s ease;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.5rem;
+}
+
+.navbar nav{
+    display:none;
+}
+
+.section-title{
+    font-size:2rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Toulouse Chauffeur Premium</div>
+
+    <nav>
+        <a href="#services">Services</a>
+        <a href="#excursions">Excursions</a>
+        <a href="#vehicle">Véhicule</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="badge">
+⭐ Chauffeur Privé Premium ⭐
+</div>
+
+<h1>Taxi Premium Toulouse</h1>
+
+<p>
+Transferts Aéroport Toulouse-Blagnac • Carcassonne • Albi • Lourdes
+</p>
+
+<p>
+Service haut de gamme 24h/24 et 7j/7
+</p>
+
+<a href="https://wa.me/33612011806" class="btn btn-primary">
+Réserver sur WhatsApp
+</a>
+
+<a href="#services" class="btn btn-outline">
+Découvrir
+</a>
+
+</div>
+
+</section>
+
+<section class="stats">
+<div class="container">
+
+<div class="stats-grid">
+
+<div class="stat">
+<h3>500+</h3>
+<p>Clients satisfaits</p>
+</div>
+
+<div class="stat">
+<h3>24/7</h3>
+<p>Disponibilité</p>
+</div>
+
+<div class="stat">
+<h3>5★</h3>
+<p>Avis clients</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="services" class="reveal">
+
+<div class="container">
+
+<h2 class="section-title">Nos Services</h2>
+
+<div class="service-grid">
+
+<div class="service-box">
+<h3>✈️ Aéroport Toulouse</h3>
+<p>Transferts premium vers Toulouse-Blagnac.</p>
+</div>
+
+<div class="service-box">
+<h3>🗺️ Excursions privées</h3>
+<p>Découverte de l'Occitanie avec chauffeur.</p>
+</div>
+
+<div class="service-box">
+<h3>⭐ Service VIP</h3>
+<p>Confort, discrétion et ponctualité.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="excursions" class="excursions reveal">
+
+<div class="container">
+
+<h2 class="section-title">Excursions Privées</h2>
+
+<div class="excursion-grid">
+
+<div class="card">
+<img src="carcassonne.png" alt="Carcassonne">
+<div class="card-content">
+<h3>Carcassonne</h3>
+<p>Découvrez la célèbre cité médiévale. Plongez dans l'histoire de la forteresse avec un guide privé. Contactez-nous pour un prix sur demande pour cette journée magique.</p>
+<a href="https://wa.me/33612011806" class="card-btn">
+Demander un devis
+</a>
+</div>
+</div>
+
+<div class="card">
+<img src="albi.png" alt="Albi">
+<div class="card-content">
+<h3>Albi</h3>
+<p>Visite de la ville classée UNESCO, la magnifique cité de briques rouges. Profitez d'un véhicule de luxe dont le coût est fourni sur devis selon vos besoins.</p>
+<a href="https://wa.me/33612011806" class="card-btn">
+Demander un devis
+</a>
+</div>
+</div>
+
+<div class="card">
+<img src="lourdes.png" alt="Lourdes">
+<div class="card-content">
+<h3>Lourdes</h3>
+<p>Transport privé confortable et sécurisé.Un itinéraire serein vers les sites spirituels du sud. Votre transport haut de gamme est uniquement accessible sur devis préalable.</p>
+<a href="https://wa.me/33612011806" class="card-btn">
+Demander un devis
+</a>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="vehicle" class="reveal">
+
+<div class="container">
+
+<div class="vehicle-content">
+
+<div class="vehicle-image">
+<img src="Taxi aeroport, 19_39_39.png" alt="Mercedes GLC AMG">
+</div>
+
+<div class="vehicle-text">
+<h2>Mercedes GLC AMG 4MATIC</h2>
+
+<p>
+Voyagez à bord d'un SUV haut de gamme alliant élégance,
+sécurité et confort.
+</p>
+
+<ul>
+<li>Intérieur cuir premium</li>
+<li>Climatisation</li>
+<li>Longues distances</li>
+<li>Service professionnel</li>
+<li>Confort maximal</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="testimonials reveal">
+
+<div class="container">
+
+<h2 class="section-title">Avis Clients</h2>
+
+<div class="testimonial-grid">
+
+<div class="testimonial">
+⭐⭐⭐⭐⭐<br><br>
+Service impeccable, ponctuel et très professionnel.
+</div>
+
+<div class="testimonial">
+⭐⭐⭐⭐⭐<br><br>
+Trajet très confortable vers Lourdes.
+</div>
+
+<div class="testimonial">
+⭐⭐⭐⭐⭐<br><br>
+Je recommande vivement.
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="cta" id="contact">
+
+<div class="container">
+
+<h2>Réservez votre chauffeur maintenant</h2>
+
+<p>Disponible 24h/24 et 7j/7</p>
+
+<a href="https://wa.me/33612011806" class="btn btn-primary">
+WhatsApp
+</a>
+
+</div>
+
+</section>
+
+<footer>
+
+<h3>Toulouse Chauffeur Premium</h3>
+
+<p>📞 06 12 01 18 06</p>
+
+<p>
+Transferts Toulouse-Blagnac • Carcassonne • Albi • Lourdes
+</p>
+
+<p>
+Disponible 24h/24 - 7j/7
+</p>
+
+</footer>
+
+<a href="https://wa.me/33612011806" class="whatsapp">
+💬
+</a>
+
+<script>
+
+const reveals = document.querySelectorAll('.reveal');
+
+window.addEventListener('scroll',()=>{
+
+reveals.forEach(el=>{
+
+const top = el.getBoundingClientRect().top;
+
+if(top < window.innerHeight - 100){
+el.classList.add('active');
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
